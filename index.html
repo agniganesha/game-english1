@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess the English Word</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #f9ffcc, #ffeb99);
+    }
+    h1 {
+      color: #ff9800;
+    }
+    .game-container {
+      background: white;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+      border: 2px solid #ff9800;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #ff9800;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .score, .lives, .timer {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .result {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .heart {
+      color: red;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Guess the English Word 🎮</h1>
+  <div class="game-container">
+    <p id="question">Klik "Start Game" untuk memulai!</p>
+    <input type="text" id="answer" placeholder="Type answer..." disabled />
+    <button id="submitBtn" disabled>Submit</button>
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="lives">Lives: <span id="lives">❤️❤️❤️</span></div>
+    <div class="timer">Time: <span id="time">30</span>s</div>
+    <div class="result" id="result"></div>
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="correctSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wrongSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-11.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const words = {
+      "apel": "apple",
+      "pisang": "banana",
+      "kucing": "cat",
+      "anjing": "dog",
+      "rumah": "house",
+      "sekolah": "school",
+      "meja": "table",
+      "kursi": "chair",
+      "mobil": "car",
+      "buku": "book"
+    };
+
+    let score = 0;
+    let lives = 3;
+    let currentWord = "";
+    let timer;
+    let timeLeft = 30;
+
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+    const scoreEl = document.getElementById("score");
+    const livesEl = document.getElementById("lives");
+    const resultEl = document.getElementById("result");
+    const timeEl = document.getElementById("time");
+    const startBtn = document.getElementById("startBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    const correctSound = document.getElementById("correctSound");
+    const wrongSound = document.getElementById("wrongSound");
+
+    function startGame() {
+      score = 0;
+      lives = 3;
+      timeLeft = 30;
+      scoreEl.textContent = score;
+      livesEl.textContent = "❤️❤️❤️";
+      answerEl.disabled = false;
+      submitBtn.disabled = false;
+      startBtn.style.display = "none";
+      bgMusic.play();
+      nextQuestion();
+      timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) gameOver();
+      }, 1000);
+    }
+
+    function nextQuestion() {
+      const keys = Object.keys(words);
+      const randomIndo = keys[Math.floor(Math.random() * keys.length)];
+      currentWord = words[randomIndo];
+      questionEl.textContent = `Apa bahasa Inggris dari "${randomIndo}"?`;
+      answerEl.value = "";
+      resultEl.textContent = "";
+    }
+
+    function checkAnswer() {
+      const answer = answerEl.value.trim().toLowerCase();
+      if (answer === currentWord) {
+        score++;
+        correctSound.play();
+        resultEl.textContent = "✅ Benar!";
+      } else {
+        lives--;
+        wrongSound.play();
+        resultEl.textContent = `❌ Salah! Jawaban: ${currentWord}`;
+        updateLives();
+      }
+      scoreEl.textContent = score;
+      if (lives > 0) setTimeout(nextQuestion, 1000);
+      else gameOver();
+    }
+
+    function updateLives() {
+      livesEl.textContent = "❤️".repeat(lives);
+    }
+
+    function gameOver() {
+      clearInterval(timer);
+      answerEl.disabled = true;
+      submitBtn.disabled = true;
+      startBtn.style.display = "inline-block";
+      bgMusic.pause();
+      questionEl.textContent = "🎉 Game Over!";
+      resultEl.textContent = `Skor Akhir: ${score}`;
+    }
+
+    submitBtn.addEventListener("click", checkAnswer);
+    startBtn.addEventListener("click", startGame);
+    answerEl.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkAnswer();
+    });
+  </script>
+</body>
+</html>

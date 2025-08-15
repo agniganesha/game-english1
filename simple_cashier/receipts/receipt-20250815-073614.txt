@@ -1,0 +1,15 @@
+Simple Cashier Receipt
+Date: 2025-08-15 07:36:14
+
+Items:
+QTY  CODE  NAME        UNIT     LINE TOTAL
+---  ----  ----------  -------  ----------
+  2  A1    Apple         $0.99       $1.98
+  1  B1    Bread         $1.99       $1.99
+
+Subtotal:        $3.97
+Discount:       -$0.40
+Taxable Amount:  $3.57
+Tax:             $0.29
+----------------------------------------
+Grand Total:     $3.86

@@ -1,176 +1,576 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guess the English Word</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      background: linear-gradient(to bottom, #f9ffcc, #ffeb99);
-    }
-    h1 {
-      color: #ff9800;
-    }
-    .game-container {
-      background: white;
-      margin: 30px auto;
-      padding: 20px;
-      border-radius: 15px;
-      width: 90%;
-      max-width: 400px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-    input {
-      padding: 10px;
-      width: 80%;
-      margin-top: 10px;
-      border: 2px solid #ff9800;
-      border-radius: 8px;
-    }
-    button {
-      margin-top: 10px;
-      padding: 10px 20px;
-      background: #ff9800;
-      border: none;
-      color: white;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .score, .lives, .timer {
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    .result {
-      margin-top: 10px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-    .heart {
-      color: red;
-      font-size: 20px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Cashier System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2196F3, #21CBF3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .products-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .product-price {
+            color: #2196F3;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .add-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .add-btn:hover {
+            background: #45a049;
+        }
+        
+        .cart-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .cart-item-price {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qty-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .qty-btn:hover {
+            background: #1976D2;
+        }
+        
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+        
+        .remove-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .cart-summary {
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #2196F3;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        .checkout-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .clear-btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .clear-btn:hover {
+            background: #e64a19;
+        }
+        
+        .receipt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .receipt-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 15px;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        
+        .receipt-total {
+            border-top: 2px dashed #333;
+            padding-top: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .close-receipt {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>🎮 Guess the English Word 🎮</h1>
-  <div class="game-container">
-    <p id="question">Klik "Start Game" untuk memulai!</p>
-    <input type="text" id="answer" placeholder="Type answer..." disabled />
-    <button id="submitBtn" disabled>Submit</button>
-    <div class="score">Score: <span id="score">0</span></div>
-    <div class="lives">Lives: <span id="lives">❤️❤️❤️</span></div>
-    <div class="timer">Time: <span id="time">30</span>s</div>
-    <div class="result" id="result"></div>
-    <button id="startBtn">Start Game</button>
-  </div>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Simple Cashier System</h1>
+            <p>Easy point-of-sale solution</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="products-section">
+                <h2>🛍️ Products</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="cart-section">
+                <div class="cart-header">
+                    <h2>🛒 Shopping Cart</h2>
+                    <button class="clear-btn" onclick="clearCart()">Clear All</button>
+                </div>
+                <div id="cartItems">
+                    <div class="empty-cart">Cart is empty</div>
+                </div>
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (8%):</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">
+                        💳 Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="receipt" id="receiptModal">
+        <div class="receipt-content">
+            <div class="receipt-header">
+                <h2>🧾 Receipt</h2>
+                <p id="receiptDate"></p>
+                <p>Thank you for your purchase!</p>
+            </div>
+            <div id="receiptItems"></div>
+            <button class="close-receipt" onclick="closeReceipt()">Close</button>
+        </div>
+    </div>
 
-  <audio id="bgMusic" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="correctSound">
-    <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="wrongSound">
-    <source src="https://www.soundjay.com/buttons/sounds/button-11.mp3" type="audio/mpeg">
-  </audio>
-
-  <script>
-    const words = {
-      "apel": "apple",
-      "pisang": "banana",
-      "kucing": "cat",
-      "anjing": "dog",
-      "rumah": "house",
-      "sekolah": "school",
-      "meja": "table",
-      "kursi": "chair",
-      "mobil": "car",
-      "buku": "book"
-    };
-
-    let score = 0;
-    let lives = 3;
-    let currentWord = "";
-    let timer;
-    let timeLeft = 30;
-
-    const questionEl = document.getElementById("question");
-    const answerEl = document.getElementById("answer");
-    const scoreEl = document.getElementById("score");
-    const livesEl = document.getElementById("lives");
-    const resultEl = document.getElementById("result");
-    const timeEl = document.getElementById("time");
-    const startBtn = document.getElementById("startBtn");
-    const submitBtn = document.getElementById("submitBtn");
-    const bgMusic = document.getElementById("bgMusic");
-    const correctSound = document.getElementById("correctSound");
-    const wrongSound = document.getElementById("wrongSound");
-
-    function startGame() {
-      score = 0;
-      lives = 3;
-      timeLeft = 30;
-      scoreEl.textContent = score;
-      livesEl.textContent = "❤️❤️❤️";
-      answerEl.disabled = false;
-      submitBtn.disabled = false;
-      startBtn.style.display = "none";
-      bgMusic.play();
-      nextQuestion();
-      timer = setInterval(() => {
-        timeLeft--;
-        timeEl.textContent = timeLeft;
-        if (timeLeft <= 0) gameOver();
-      }, 1000);
-    }
-
-    function nextQuestion() {
-      const keys = Object.keys(words);
-      const randomIndo = keys[Math.floor(Math.random() * keys.length)];
-      currentWord = words[randomIndo];
-      questionEl.textContent = `Apa bahasa Inggris dari "${randomIndo}"?`;
-      answerEl.value = "";
-      resultEl.textContent = "";
-    }
-
-    function checkAnswer() {
-      const answer = answerEl.value.trim().toLowerCase();
-      if (answer === currentWord) {
-        score++;
-        correctSound.play();
-        resultEl.textContent = "✅ Benar!";
-      } else {
-        lives--;
-        wrongSound.play();
-        resultEl.textContent = `❌ Salah! Jawaban: ${currentWord}`;
-        updateLives();
-      }
-      scoreEl.textContent = score;
-      if (lives > 0) setTimeout(nextQuestion, 1000);
-      else gameOver();
-    }
-
-    function updateLives() {
-      livesEl.textContent = "❤️".repeat(lives);
-    }
-
-    function gameOver() {
-      clearInterval(timer);
-      answerEl.disabled = true;
-      submitBtn.disabled = true;
-      startBtn.style.display = "inline-block";
-      bgMusic.pause();
-      questionEl.textContent = "🎉 Game Over!";
-      resultEl.textContent = `Skor Akhir: ${score}`;
-    }
-
-    submitBtn.addEventListener("click", checkAnswer);
-    startBtn.addEventListener("click", startGame);
-    answerEl.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") checkAnswer();
-    });
-  </script>
+    <script>
+        // Product database
+        const products = [
+            { id: 1, name: "Apple", price: 1.50, icon: "🍎" },
+            { id: 2, name: "Banana", price: 0.75, icon: "🍌" },
+            { id: 3, name: "Orange", price: 1.25, icon: "🍊" },
+            { id: 4, name: "Bread", price: 2.50, icon: "🍞" },
+            { id: 5, name: "Milk", price: 3.25, icon: "🥛" },
+            { id: 6, name: "Eggs", price: 4.00, icon: "🥚" },
+            { id: 7, name: "Cheese", price: 5.50, icon: "🧀" },
+            { id: 8, name: "Chicken", price: 8.75, icon: "🍗" },
+            { id: 9, name: "Rice", price: 3.00, icon: "🍚" },
+            { id: 10, name: "Pasta", price: 2.25, icon: "🍝" },
+            { id: 11, name: "Tomato", price: 2.00, icon: "🍅" },
+            { id: 12, name: "Potato", price: 1.75, icon: "🥔" }
+        ];
+        
+        // Cart array
+        let cart = [];
+        const TAX_RATE = 0.08; // 8% tax
+        
+        // Initialize the application
+        function init() {
+            renderProducts();
+            updateCart();
+        }
+        
+        // Render products grid
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="addToCart(${product.id})">
+                    <div class="product-icon">${product.icon}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <button class="add-btn" onclick="event.stopPropagation(); addToCart(${product.id})">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    icon: product.icon,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            
+            // Add visual feedback
+            const productCard = event.target.closest('.product-card');
+            productCard.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                productCard.style.transform = '';
+            }, 150);
+        }
+        
+        // Update cart display
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="empty-cart">Cart is empty</div>';
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.icon} ${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * TAX_RATE;
+            const total = subtotal + tax;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+            
+            cartSummary.style.display = 'block';
+        }
+        
+        // Update item quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+        
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+        
+        // Clear entire cart
+        function clearCart() {
+            if (cart.length > 0 && confirm('Are you sure you want to clear the cart?')) {
+                cart = [];
+                updateCart();
+            }
+        }
+        
+        // Checkout process
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Cart is empty!');
+                return;
+            }
+            
+            showReceipt();
+            cart = [];
+            updateCart();
+        }
+        
+        // Show receipt modal
+        function showReceipt() {
+            const modal = document.getElementById('receiptModal');
+            const receiptItems = document.getElementById('receiptItems');
+            const receiptDate = document.getElementById('receiptDate');
+            
+            // Set current date and time
+            const now = new Date();
+            receiptDate.textContent = now.toLocaleString();
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * TAX_RATE;
+            const total = subtotal + tax;
+            
+            // Generate receipt items
+            const itemsHTML = cart.map(item => `
+                <div class="receipt-item">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+            
+            receiptItems.innerHTML = `
+                ${itemsHTML}
+                <div class="receipt-item">
+                    <span>Subtotal:</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="receipt-item">
+                    <span>Tax (8%):</span>
+                    <span>$${tax.toFixed(2)}</span>
+                </div>
+                <div class="receipt-item receipt-total">
+                    <span>Total:</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        // Close receipt modal
+        function closeReceipt() {
+            document.getElementById('receiptModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('receiptModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReceipt();
+            }
+        });
+        
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
 </body>
 </html>
